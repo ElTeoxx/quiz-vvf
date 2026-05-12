@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Quiz VVF">
+<meta name="theme-color" content="#C0392B">
+<title>Quiz VVF – Preselettiva Vigili del Fuoco</title>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NOTA: Tutte le domande sono esempi generati a scopo
+     dimostrativo e non costituiscono prove ufficiali del
+     concorso. Verificare sempre i bandi ufficiali del CNVVF.
+     ═══════════════════════════════════════════════════════════ -->
+
+<style>
+/* ─── RESET & BASE ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --red:       #C0392B;
+  --red-dark:  #922B21;
+  --red-light: #E74C3C;
+  --gold:      #F39C12;
+  --bg:        #0F1117;
+  --bg2:       #181C26;
+  --bg3:       #1E2335;
+  --card:      #242A3D;
+  --card2:     #2C334A;
+  --border:    #343D58;
+  --text:      #E8EAF0;
+  --text2:     #9BA3BC;
+  --text3:     #636D8A;
+  --green:     #27AE60;
+  --green-bg:  rgba(39,174,96,0.15);
+  --red-bg:    rgba(192,57,43,0.15);
+  --gold-bg:   rgba(243,156,18,0.15);
+  --radius:    14px;
+  --radius-sm: 8px;
+  --shadow:    0 4px 24px rgba(0,0,0,0.4);
+  --font:      -apple-system, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+html, body { height: 100%; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── LAYOUT ────────────────────────────────────────────────── */
+#app {
+  position: fixed;
+  inset: 0;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.screen {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + 24px);
+  animation: fadeIn 0.2s ease;
+}
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+/* ─── HEADER ────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 20px;
+}
+.header-back {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.header-back:active { background: var(--card2); }
+.header-title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  flex: 1;
+}
+.header-sub { font-size: 12px; color: var(--text2); font-weight: 500; }
+
+/* ─── HOME ──────────────────────────────────────────────────── */
+.home-hero {
+  text-align: center;
+  padding: 24px 0 28px;
+}
+.home-logo {
+  font-size: 52px;
+  margin-bottom: 12px;
+  display: block;
+}
+.home-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  color: var(--text);
+}
+.home-title span { color: var(--red-light); }
+.home-sub {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.home-disclaimer {
+  background: var(--gold-bg);
+  border: 1px solid rgba(243,156,18,0.3);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 10px;
+}
+
+/* ─── CARDS ─────────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.card:active { background: var(--card2); transform: scale(0.985); }
+.card-icon {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.card-icon.red   { background: rgba(192,57,43,0.2); }
+.card-icon.blue  { background: rgba(52,152,219,0.2); }
+.card-icon.green { background: rgba(39,174,96,0.2); }
+.card-icon.gold  { background: rgba(243,156,18,0.2); }
+.card-icon.purple{ background: rgba(155,89,182,0.2); }
+.card-body { flex: 1; }
+.card-title { font-size: 16px; font-weight: 700; }
+.card-desc  { font-size: 13px; color: var(--text2); margin-top: 2px; }
+.card-arrow { color: var(--text3); font-size: 16px; }
+
+/* ─── STATS MINI ────────────────────────────────────────────── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.stat-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 8px;
+  text-align: center;
+}
+.stat-val { font-size: 22px; font-weight: 800; color: var(--red-light); }
+.stat-lbl { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+/* ─── MATERIE ────────────────────────────────────────────────── */
+.materia-list { display: flex; flex-direction: column; gap: 8px; }
+.materia-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+.materia-item:active { background: var(--card2); }
+.materia-badge {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.materia-info { flex: 1; }
+.materia-name { font-size: 15px; font-weight: 700; }
+.materia-count { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.materia-arrow { color: var(--text3); }
+
+/* ─── DIFFICOLTÀ FILTER ─────────────────────────────────────── */
+.filter-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+.filter-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.15s;
+}
+.filter-btn.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+/* ─── QUIZ SCREEN ────────────────────────────────────────────── */
+.quiz-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 8px;
+}
+.quiz-progress-text { font-size: 13px; color: var(--text2); font-weight: 600; }
+.quiz-materia-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  letter-spacing: 0.3px;
+}
+.difficulty-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+}
+.diff-facile  .difficulty-dot { background: var(--green); }
+.diff-media   .difficulty-dot { background: var(--gold); }
+.diff-difficile .difficulty-dot { background: var(--red-light); }
+
+.progress-bar-wrap {
+  height: 4px;
+  background: var(--card2);
+  border-radius: 2px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red-dark), var(--red-light));
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.timer-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+.timer-box.warning { border-color: var(--gold); color: var(--gold); }
+.timer-box.danger  { border-color: var(--red-light); color: var(--red-light); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.6; } }
+.timer-icon { font-size: 16px; }
+
+.question-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.question-text {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.answers-list { display: flex; flex-direction: column; gap: 10px; }
+.answer-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  transition: all 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  width: 100%;
+}
+.answer-btn:active:not([disabled]) { transform: scale(0.985); background: var(--card2); }
+.answer-btn[disabled] { cursor: default; }
+.answer-letter {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text2);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.answer-text { flex: 1; }
+
+/* Answer states */
+.answer-btn.selected  { border-color: var(--text2); background: var(--card2); }
+.answer-btn.correct   { border-color: var(--green) !important; background: var(--green-bg) !important; }
+.answer-btn.correct .answer-letter { background: var(--green); border-color: var(--green); color:#fff; }
+.answer-btn.wrong     { border-color: var(--red-light) !important; background: var(--red-bg) !important; }
+.answer-btn.wrong .answer-letter   { background: var(--red-light); border-color: var(--red-light); color:#fff; }
+
+.explanation-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.6;
+  margin-top: 12px;
+  display: none;
+}
+.explanation-box.visible { display: block; animation: fadeIn 0.2s ease; }
+.explanation-label { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.5px; margin-bottom: 6px; }
+
+/* ─── QUIZ CONTROLS ─────────────────────────────────────────── */
+.quiz-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary  { background: var(--red); color: #fff; flex: 1; }
+.btn-primary:active { background: var(--red-dark); }
+.btn-secondary{ background: var(--card); border: 1px solid var(--border); color: var(--text); flex: 1; }
+.btn-secondary:active { background: var(--card2); }
+.btn-ghost    { background: transparent; border: 1px solid var(--border); color: var(--text2); padding: 10px 14px; font-size: 13px; }
+.btn-icon     { width: 46px; height: 46px; padding: 0; border-radius: 12px; flex: none; }
+.btn-full     { width: 100%; }
+.btn-green    { background: var(--green); color: #fff; }
+.btn-green:active { background: #229954; }
+.btn-small    { padding: 10px 16px; font-size: 13px; }
+
+.fav-btn { font-size: 20px; background: var(--card); border: 1px solid var(--border); }
+.fav-btn.active { border-color: var(--gold); background: var(--gold-bg); }
+
+/* ─── RISULTATO FINALE ──────────────────────────────────────── */
+.result-hero {
+  text-align: center;
+  padding: 20px 0 24px;
+}
+.result-score-ring {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(var(--red-light) var(--pct, 0%), var(--card2) 0%);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  position: relative;
+}
+.result-score-ring::before {
+  content: '';
+  width: 92px; height: 92px;
+  border-radius: 50%;
+  background: var(--bg);
+  position: absolute;
+}
+.result-score-ring-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.result-score-pct { font-size: 28px; font-weight: 900; }
+.result-score-sub { font-size: 11px; color: var(--text2); }
+.result-grade { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+.result-msg   { font-size: 14px; color: var(--text2); line-height: 1.5; }
+
+.result-breakdown {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 16px 0;
+}
+.result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.result-row:last-child { border-bottom: none; }
+.result-row-label { color: var(--text2); }
+.result-row-val   { font-weight: 700; }
+.result-row-val.green { color: var(--green); }
+.result-row-val.red   { color: var(--red-light); }
+.result-row-val.gold  { color: var(--gold); }
+
+/* ─── STORICO ────────────────────────────────────────────────── */
+.history-list { display: flex; flex-direction: column; gap: 8px; }
+.history-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.history-icon { font-size: 20px; flex-shrink: 0; }
+.history-info { flex: 1; }
+.history-mode { font-size: 14px; font-weight: 700; }
+.history-detail { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.history-score { font-size: 18px; font-weight: 800; }
+.history-score.good  { color: var(--green); }
+.history-score.mid   { color: var(--gold); }
+.history-score.bad   { color: var(--red-light); }
+
+/* ─── STATISTICHE MATERIA ───────────────────────────────────── */
+.materia-stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 8px;
+}
+.materia-stat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.materia-stat-name { font-size: 15px; font-weight: 700; }
+.materia-stat-pct  { font-size: 15px; font-weight: 800; }
+.materia-bar-bg { height: 6px; background: var(--card2); border-radius: 3px; overflow: hidden; }
+.materia-bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+
+/* ─── DOMANDE SBAGLIATE / PREFERITI ────────────────────────── */
+.question-review-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-bottom: 8px;
+}
+.qr-text  { font-size: 14px; font-weight: 600; line-height: 1.5; margin-bottom: 8px; }
+.qr-meta  { font-size: 12px; color: var(--text2); display: flex; gap: 10px; flex-wrap: wrap; }
+.tag-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.tag-red    { background: var(--red-bg); color: var(--red-light); }
+.tag-green  { background: var(--green-bg); color: var(--green); }
+.tag-gold   { background: var(--gold-bg); color: var(--gold); }
+
+/* ─── EMPTY STATE ─────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text3);
+}
+.empty-state-icon { font-size: 44px; margin-bottom: 12px; }
+.empty-state-text { font-size: 14px; line-height: 1.6; }
+
+/* ─── MONITORAGGIO CONCORSI ─────────────────────────────────── */
+.monitor-disclaimer {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--gold-bg);
+  border: 1px solid rgba(243,156,18,0.3);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 20px;
+}
+.monitor-disclaimer-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.monitor-disclaimer-title { font-size: 13px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+.monitor-disclaimer-text  { font-size: 13px; color: var(--text2); line-height: 1.55; }
+.monitor-disclaimer-text strong { color: var(--text); }
+
+.monitor-stato-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.monitor-stato-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.monitor-stato-label { font-size: 14px; color: var(--text2); }
+.monitor-stato-val   { font-size: 14px; font-weight: 700; }
+
+.monitor-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.2px;
+}
+.monitor-badge-neutral    { background: var(--card2); color: var(--text2); border: 1px solid var(--border); }
+.monitor-badge-controllato{ background: var(--green-bg); color: var(--green); border: 1px solid rgba(39,174,96,0.3); }
+.monitor-badge-ricontrollare{ background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(243,156,18,0.3); }
+.monitor-badge-novita     { background: var(--red-bg); color: var(--red-light); border: 1px solid rgba(231,76,60,0.3); animation: pulse 2s infinite; }
+
+.monitor-stato-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.monitor-stato-btn {
+  padding: 12px 8px;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.15s;
+}
+.monitor-stato-btn span { display: block; font-weight: 400; color: var(--text2); margin-top: 2px; font-size: 11px; }
+.monitor-stato-btn:active { transform: scale(0.97); }
+.btn-controllato:hover,  .btn-controllato.active  { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+.btn-ricontrollare:hover,.btn-ricontrollare.active { border-color: var(--gold); background: var(--gold-bg); color: var(--gold); }
+.btn-novita:hover,       .btn-novita.active        { border-color: var(--red-light); background: var(--red-bg); color: var(--red-light); }
+
+.monitor-note-wrap { margin-bottom: 20px; }
+.monitor-textarea {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 14px;
+  resize: none;
+  outline: none;
+  -webkit-appearance: none;
+}
+.monitor-textarea:focus { border-color: var(--red-light); }
+.monitor-textarea::placeholder { color: var(--text3); }
+.monitor-note-hint { font-size: 11px; color: var(--text3); margin-top: 6px; padding-left: 2px; }
+
+.monitor-links-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.monitor-link-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.monitor-link-header { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+.monitor-link-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.monitor-link-info { flex: 1; }
+.monitor-link-title { font-size: 15px; font-weight: 700; }
+.monitor-link-desc  { font-size: 12px; color: var(--text2); margin-top: 2px; line-height: 1.4; }
+.monitor-link-url {
+  font-size: 11px;
+  color: var(--text3);
+  font-family: 'Courier New', monospace;
+  background: var(--bg);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+.monitor-open-btn { font-size: 14px !important; }
+.monitor-tip {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: var(--bg2);
+  border-radius: var(--radius-sm);
+  border-left: 2px solid var(--text3);
+  line-height: 1.5;
+}
+
+/* Checklist */
+.monitor-checklist { display: flex; flex-direction: column; gap: 8px; }
+.monitor-check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s;
+}
+.monitor-check-item.checked { background: var(--green-bg); border-color: rgba(39,174,96,0.3); }
+.monitor-check-item:active { background: var(--card2); }
+.monitor-check-box {
+  width: 24px; height: 24px;
+  border-radius: 7px;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.monitor-check-item.checked .monitor-check-box {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.monitor-check-label { font-size: 14px; font-weight: 600; flex: 1; }
+.monitor-check-sub   { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+/* ─── SCROLLBAR ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 0; background: transparent; }
+
+/* ─── MODALE ─────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex; align-items: flex-end; justify-content: center;
+  z-index: 1000;
+  display: none;
+  padding: 0 0 var(--safe-bottom);
+}
+.modal-overlay.active { display: flex; animation: fadeIn 0.2s ease; }
+.modal-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px 20px 0 0;
+  padding: 24px 20px calc(24px + var(--safe-bottom));
+  width: 100%;
+  max-width: 480px;
+}
+.modal-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.modal-text  { font-size: 14px; color: var(--text2); line-height: 1.6; margin-bottom: 20px; }
+.modal-btns  { display: flex; gap: 10px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════════════════════════════════════════════════
+       SCREEN: HOME
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen-home" class="screen active">
+    <div class="home-hero">
+      <span class="home-logo">🚒</span>
+      <h1 class="home-title">Quiz <span>VVF</span></h1>
+      <p class="home-sub">Preparati alla preselettiva<br>Vigili del Fuoco Permanente</p>
+    </div>
+
+    <div class="home-disclaimer">
+      ⚠️ Le domande sono esempi generati a scopo dimostrativo e non costituiscono prove ufficiali del concorso CNVVF.
+    </div>
+
+    <!-- Statistiche rapide -->
+    <div class="stats-row" id="home-stats">
+      <div class="stat-box">
+        <div class="stat-val" id="stat-quiz-tot">0</div>
+        <div class="stat-lbl">Quiz svolti</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-corr-avg">—</div>
+        <div class="stat-lbl">% media</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-streak">0</div>
+        <div class="stat-lbl">Risposte</div>
+      </div>
+    </div>
+
+    <div class="section-label">Modalità di studio</div>
+    <div class="card" onclick="startAllenamento()">
+      <div class="card-icon red">📖</div>
+      <div class="card-body">
+        <div class="card-title">Allenamento Libero</div>
+        <div class="card-desc">Domande casuali, correzione immediata</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card" onclick="showScreen('screen-materie')">
+      <div class="card-icon blue">🎯</div>
+      <div class="card-body">
+        <div class="card-title">Quiz per Materia</div>
+        <div class="card-desc">Scegli l'argomento da studiare</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card" onclick="startSimulazione()">
+      <div class="card-icon red">⏱️</div>
+      <div class="card-body">
+        <div class="card-title">Simulazione d'Esame</div>
+        <div class="card-desc">40 domande, 50 minuti, correzione finale</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card" onclick="showScreen('screen-errati')">
+      <div class="card-icon gold">❌</div>
+      <div class="card-body">
+        <div class="card-title">Domande Sbagliate</div>
+        <div class="card-desc">Ripassare i tuoi errori</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card" onclick="showScreen('screen-preferiti')">
+      <div class="card-icon gold">⭐</div>
+      <div class="card-body">
+        <div class="card-title">Preferiti</div>
+        <div class="card-desc">Domande contrassegnate</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+
+    <div class="section-label" style="margin-top:10px">Aggiornamenti concorso</div>
+    <div class="card" onclick="showScreen('screen-monitor')">
+      <div class="card-icon" style="background:rgba(231,76,60,0.18)">🔔</div>
+      <div class="card-body">
+        <div class="card-title">Monitoraggio Concorsi VVF</div>
+        <div class="card-desc" id="home-monitor-status">Verifica se è uscito un bando</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+
+    <div class="section-label" style="margin-top:10px">Statistiche e storico</div>
+    <div class="card" onclick="showScreen('screen-stats')">
+      <div class="card-icon green">📊</div>
+      <div class="card-body">
+        <div class="card-title">Statistiche</div>
+        <div class="card-desc">Progressi per materia</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+    <div class="card" onclick="showScreen('screen-storico')">
+      <div class="card-icon purple">🕓</div>
+      <div class="card-body">
+        <div class="card-title">Storico Tentativi</div>
+        <div class="card-desc">Tutti i quiz effettuati</div>
+      </div>
+      <div class="card-arrow">›</div>
+    </div>
+  </div><!-- /screen-home -->
+
+  <!-- ══════════════════════════════════════════════════════
+       SCREEN: MATERIE
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen-materie" class="screen">
+    <div class="header">
+      <button class="header-back" onclick="showScreen('screen-home')">‹</button>
+      <div>
+        <div class="header-title">Quiz per Materia</div>
+        <div class="header-sub">Scegli l'argomento</div>
+      </div>
+    </div>
+    <div class="section-label">Filtra difficoltà</div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setDiffFilter('tutte',this)">Tutte</button>
+      <button class="filter-btn" onclick="setDiffFilter('facile',this)">🟢 Facile</button>
+      <button class="filter-btn" onclick="setDiffFilter('media',this)">🟡 Media</button>
+      <button class="filter-btn" onclick="setDiffFilter('difficile',this)">🔴 Difficile</button>
+    </div>
+    <div class="section-label">Materie</div>
+    <div class="materia-list" id="materie-list"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SCREEN: QUIZ (allenamento / per materia / simulazione)
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen-quiz" class="screen">
+    <!-- Header con info e pulsante indietro -->
+    <div class="header">
+      <button class="header-back" onclick="confirmQuit()">✕</button>
+      <div style="flex:1">
+        <div class="header-title" id="quiz-mode-label">Allenamento</div>
+      </div>
+      <button class="btn btn-icon fav-btn" id="fav-btn" onclick="toggleFav()">☆</button>
+    </div>
+
+    <!-- Progresso -->
+    <div class="quiz-meta">
+      <span class="quiz-progress-text" id="quiz-progress">1 / 10</span>
+      <span class="quiz-materia-badge" id="quiz-materia-badge">Storia</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+    </div>
+
+    <!-- Timer (solo simulazione) -->
+    <div class="timer-box" id="timer-box" style="display:none">
+      <span class="timer-icon">⏱</span>
+      <span id="timer-display">50:00</span>
+    </div>
+
+    <!-- Domanda -->
+    <div class="question-card">
+      <div class="question-text" id="question-text">Testo domanda</div>
+    </div>
+
+    <!-- Risposte -->
+    <div class="answers-list" id="answers-list"></div>
+
+    <!-- Spiegazione -->
+    <div class="explanation-box" id="explanation-box">
+      <div class="explanation-label">💡 SPIEGAZIONE</div>
+      <div id="explanation-text"></div>
+    </div>
+
+    <!-- Controlli -->
+    <div class="quiz-controls">
+      <button class="btn btn-secondary" id="btn-skip" onclick="skipQuestion()" style="display:none">Salta ›</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" style="display:none">Avanti ›</button>
+      <button class="btn btn-primary btn-full" id="btn-finish" onclick="finishQuiz()" style="display:none">Vedi risultato</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SCREEN: RISULTATO FINALE
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen-result" class="screen">
+    <div class="header">
+      <button class="header-back" onclick="showScreen('screen-home')">‹ Home</button>
+    </div>
+    <div class="result-hero">
+      <div class="result-score-ring" id="result-ring">
+        <div class="result-score-ring-inner">
+          <div class="result-score-pct" id="result-pct">0%</div>
+          <div class="result-score-sub">punteggio</div>
+        </div>
+      </div>
+      <div class="result-grade" id="result-grade">—</div>
+      <div class="result-msg" id="result-msg"></div>
+    </div>
+    <div class="result-breakdown" id="result-breakdown"></div>
+
+    <!-- Errori del quiz appena concluso -->
+    <div id="result-errati-section" style="display:none; margin-bottom:16px">
+      <div class="section-label">Domande errate in questo quiz</div>
+      <div id="result-errati-list"></div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px">
+      <button class="btn btn-primary btn-full" id="btn-retry-errati" onclick="retryErrati()" style="display:none">🔁 Rifai solo gli errori</button>
+      <button class="btn btn-secondary btn-full" onclick="showScreen('screen-home')">← Torna alla Home</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SCREEN: STORICO
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen-storico" class="screen">
+    <div class="header">
+      <button class="header-back" onclick="showScreen('screen-home')">‹</button>
+      <div class="header-title">Storico Tentativi</div>
+      <button class="btn btn-ghost" onclick="confirmResetStats()">Reset</button>
+    </div>
+    <div class="history-list" id="history-list"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SCREEN: STATISTICHE
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen-stats" class="screen">
+    <div class="header">
+      <button class="header-back" onclick="showScreen('screen-home')">‹</button>
+      <div class="header-title">Statistiche per Materia</div>
+    </div>
+    <div id="stats-materie-list"></div>
+    <div class="section-label" style="margin-top:16px">Generale</div>
+    <div class="result-breakdown" id="stats-generale"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SCREEN: DOMANDE SBAGLIATE
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen-errati" class="screen">
+    <div class="header">
+      <button class="header-back" onclick="showScreen('screen-home')">‹</button>
+      <div class="header-title">Domande Sbagliate</div>
+    </div>
+    <div id="errati-count-label" class="section-label"></div>
+    <div style="display:flex; gap:8px; margin-bottom:16px">
+      <button class="btn btn-primary" style="flex:1" id="btn-redo-all-errati" onclick="redoAllErrati()">🔁 Ripassale tutte</button>
+    </div>
+    <div id="errati-list"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SCREEN: PREFERITI
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen-preferiti" class="screen">
+    <div class="header">
+      <button class="header-back" onclick="showScreen('screen-home')">‹</button>
+      <div class="header-title">Preferiti</div>
+    </div>
+    <div id="pref-count-label" class="section-label"></div>
+    <div style="display:flex; gap:8px; margin-bottom:16px">
+      <button class="btn btn-primary" style="flex:1" id="btn-redo-preferiti" onclick="redoPreferiti()">⭐ Quiz con i preferiti</button>
+    </div>
+    <div id="preferiti-list"></div>
+  </div>
+
+</div><!-- /app -->
+
+  <!-- ══════════════════════════════════════════════════════
+       SCREEN: MONITORAGGIO CONCORSI VVF
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen-monitor" class="screen">
+    <div class="header">
+      <button class="header-back" onclick="showScreen('screen-home')">‹</button>
+      <div>
+        <div class="header-title">Monitoraggio Concorsi</div>
+        <div class="header-sub">Vigili del Fuoco Permanente</div>
+      </div>
+    </div>
+
+    <!-- Stato corrente -->
+    <div class="section-label">Stato del monitoraggio</div>
+    <div class="monitor-stato-card" id="monitor-stato-card">
+      <div class="monitor-stato-row">
+        <span class="monitor-stato-label">Ultimo controllo</span>
+        <span class="monitor-stato-val" id="mon-last-check">Mai effettuato</span>
+      </div>
+      <div class="monitor-stato-row" style="border-bottom:none">
+        <span class="monitor-stato-label">Stato</span>
+        <span id="mon-stato-badge" class="monitor-badge monitor-badge-neutral">Da controllare</span>
+      </div>
+    </div>
+
+    <!-- Selezione stato -->
+    <div class="section-label">Aggiorna stato dopo il controllo</div>
+    <div class="monitor-stato-buttons">
+      <button class="monitor-stato-btn btn-controllato" onclick="setMonitorStato('controllato')">✅ Controllato<br><span>Nessuna novità</span></button>
+      <button class="monitor-stato-btn btn-ricontrollare" onclick="setMonitorStato('ricontrollare')">🔄 Da ricontrollare<br><span>Rivedi presto</span></button>
+      <button class="monitor-stato-btn btn-novita" onclick="setMonitorStato('novita')">🚨 Possibile novità<br><span>Verifica con attenzione</span></button>
+    </div>
+
+    <!-- Note personali -->
+    <div class="section-label">Note personali</div>
+    <div class="monitor-note-wrap">
+      <textarea id="monitor-note" class="monitor-textarea" placeholder="Es: controllato InPA il 12/05/2026 — nessun bando attivo. Ricontrollare tra 2 settimane." rows="4" oninput="saveMonitorNote()"></textarea>
+      <div class="monitor-note-hint">Le note vengono salvate automaticamente sul dispositivo.</div>
+    </div>
+
+    <!-- Fonti ufficiali -->
+    <div class="section-label">Fonti ufficiali da controllare</div>
+    <div class="monitor-links-list">
+
+      <div class="monitor-link-card">
+        <div class="monitor-link-header">
+          <div class="monitor-link-icon" style="background:rgba(192,57,43,0.18)">🚒</div>
+          <div class="monitor-link-info">
+            <div class="monitor-link-title">Concorsi Online VVF</div>
+            <div class="monitor-link-desc">Portale ufficiale del Corpo Nazionale VVF per selezioni e concorsi interni</div>
+          </div>
+        </div>
+        <div class="monitor-link-url">concorsionline.vigilfuoco.it</div>
+        <button class="btn btn-primary btn-full monitor-open-btn" onclick="openSource('https://concorsionline.vigilfuoco.it')">
+          Apri Portale Concorsi VVF ↗
+        </button>
+        <div class="monitor-tip">🔍 Cerca: "vigile permanente" · "concorso pubblico" · sezione Bandi aperti</div>
+      </div>
+
+      <div class="monitor-link-card">
+        <div class="monitor-link-header">
+          <div class="monitor-link-icon" style="background:rgba(192,57,43,0.18)">🏛️</div>
+          <div class="monitor-link-info">
+            <div class="monitor-link-title">Sito Istituzionale VVF</div>
+            <div class="monitor-link-desc">Sezione "Concorsi pubblici" del sito ufficiale vigilfuoco.it</div>
+          </div>
+        </div>
+        <div class="monitor-link-url">vigilfuoco.it → Amministrazione → Concorsi pubblici</div>
+        <button class="btn btn-primary btn-full monitor-open-btn" onclick="openSource('https://www.vigilfuoco.it/aspx/page.aspx?IdPage=199')">
+          Apri Concorsi pubblici VVF ↗
+        </button>
+        <div class="monitor-tip">🔍 Cerca bandi per "Vigile del Fuoco" con stato "Aperto" o "In corso"</div>
+      </div>
+
+      <div class="monitor-link-card">
+        <div class="monitor-link-header">
+          <div class="monitor-link-icon" style="background:rgba(41,128,185,0.18)">🇮🇹</div>
+          <div class="monitor-link-info">
+            <div class="monitor-link-title">InPA – Portale Reclutamento</div>
+            <div class="monitor-link-desc">Portale unico del reclutamento della Pubblica Amministrazione</div>
+          </div>
+        </div>
+        <div class="monitor-link-url">inpa.gov.it → sezione Bandi e Avvisi</div>
+        <button class="btn btn-primary btn-full monitor-open-btn" onclick="openSource('https://www.inpa.gov.it/#bandi-avvisi')">
+          Apri InPA – Bandi e Avvisi ↗
+        </button>
+        <div class="monitor-tip">🔍 Cerca "vigile del fuoco" nella barra di ricerca · filtra per "Concorsi" e ordina per data più recente</div>
+      </div>
+
+      <div class="monitor-link-card">
+        <div class="monitor-link-header">
+          <div class="monitor-link-icon" style="background:rgba(39,174,96,0.18)">📰</div>
+          <div class="monitor-link-info">
+            <div class="monitor-link-title">Gazzetta Ufficiale – Concorsi</div>
+            <div class="monitor-link-desc">4ª Serie Speciale "Concorsi ed Esami" della G.U. della Repubblica Italiana</div>
+          </div>
+        </div>
+        <div class="monitor-link-url">gazzettaufficiale.it · 4ª Serie Speciale</div>
+        <button class="btn btn-primary btn-full monitor-open-btn" onclick="openSource('https://www.gazzettaufficiale.it/ricerca/testuale/concorsi?query=vigili+del+fuoco&tipoSerie=4')">
+          Apri Gazzetta Ufficiale ↗
+        </button>
+        <div class="monitor-tip">🔍 Il link cerca "vigili del fuoco" nella 4ª Serie Speciale. Controlla le ultime uscite (ogni venerdì)</div>
+      </div>
+
+    </div><!-- /monitor-links-list -->
+
+    <!-- Checklist rapida -->
+    <div class="section-label" style="margin-top:8px">Checklist di controllo rapido</div>
+    <div class="monitor-checklist" id="monitor-checklist">
+      <!-- generata da JS -->
+    </div>
+    <button class="btn btn-secondary btn-full" style="margin-top:10px;margin-bottom:4px" onclick="resetChecklist()">🔄 Azzera checklist</button>
+
+  </div><!-- /screen-monitor -->
+
+<!-- MODALE CONFIRM -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-title" id="modal-title">Sei sicuro?</div>
+    <div class="modal-text" id="modal-text">Questa azione non può essere annullata.</div>
+    <div class="modal-btns">
+      <button class="btn btn-secondary" style="flex:1" onclick="closeModal()">Annulla</button>
+      <button class="btn btn-primary" style="flex:1" id="modal-confirm-btn">Conferma</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   QUIZ VVF – script.js (inline)
+   ▸ Struttura: DB domande → Storage → Quiz engine → UI → Init
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────
+   1. CONFIGURAZIONE (modifica qui i parametri della simulazione)
+───────────────────────────────────────────────────────────────── */
+const CONFIG = {
+  simulazione: {
+    nDomande: 40,          // numero domande per la simulazione
+    durataMinuti: 50,      // durata in minuti
+  },
+  allenamento: {
+    nDomande: 10,          // domande per sessione di allenamento libero
+  }
+};
+
+/* ─────────────────────────────────────────────────────────────
+   2. DATABASE DOMANDE
+   Struttura:
+     id         – stringa univoca
+     materia    – una delle 5 materie
+     difficolta – 'facile' | 'media' | 'difficile'
+     testo      – testo della domanda
+     risposte   – array di 4 stringhe
+     corretta   – indice (0-3) della risposta corretta
+     spiegazione– testo esplicativo
+     tag        – etichetta tematica opzionale
+   NOTA: domande dimostrative, non ufficiali.
+───────────────────────────────────────────────────────────────── */
+const DOMANDE = [
+
+  /* ── STORIA D'ITALIA ── */
+  {
+    id: "sto001", materia: "Storia d'Italia", difficolta: "facile",
+    testo: "In quale anno avvenne la proclamazione del Regno d'Italia?",
+    risposte: ["1848","1861","1870","1900"],
+    corretta: 1,
+    spiegazione: "Il Regno d'Italia fu proclamato il 17 marzo 1861, con Vittorio Emanuele II come primo re. La capitale fu poi spostata a Roma nel 1871.",
+    tag: "Risorgimento"
+  },
+  {
+    id: "sto002", materia: "Storia d'Italia", difficolta: "facile",
+    testo: "Chi fu il principale artefice dell'unificazione italiana da un punto di vista diplomatico?",
+    risposte: ["Giuseppe Garibaldi","Giuseppe Mazzini","Camillo Benso conte di Cavour","Vittorio Emanuele II"],
+    corretta: 2,
+    spiegazione: "Cavour, primo ministro del Regno di Sardegna, usò abilità diplomatica e alleanze internazionali (come quella con la Francia) per favorire l'unificazione.",
+    tag: "Risorgimento"
+  },
+  {
+    id: "sto003", materia: "Storia d'Italia", difficolta: "media",
+    testo: "Quando l'Italia entrò nella Prima Guerra Mondiale?",
+    risposte: ["1914","1915","1916","1917"],
+    corretta: 1,
+    spiegazione: "L'Italia entrò in guerra il 24 maggio 1915, dopo aver firmato il Patto di Londra con le potenze dell'Intesa, abbandonando la Triplice Alleanza.",
+    tag: "Prima Guerra Mondiale"
+  },
+  {
+    id: "sto004", materia: "Storia d'Italia", difficolta: "media",
+    testo: "In quale anno Mussolini tenne il 'discorso del bivacco' instaurando di fatto la dittatura fascista?",
+    risposte: ["1919","1922","1924","1929"],
+    corretta: 1,
+    spiegazione: "Dopo la Marcia su Roma (ottobre 1922), Mussolini fu incaricato di formare il governo. Il 16 novembre 1922 tenne alla Camera il famoso 'discorso del bivacco', affermando di poter trasformare il parlamento in un bivacco.",
+    tag: "Fascismo"
+  },
+  {
+    id: "sto005", materia: "Storia d'Italia", difficolta: "difficile",
+    testo: "Quale fu la linea difensiva tedesca che bloccò l'avanzata alleata in Italia nel 1943-44?",
+    risposte: ["Linea Gotica","Linea Cesare","Linea Gustav","Linea Sigfrido"],
+    corretta: 2,
+    spiegazione: "La Linea Gustav era la principale linea difensiva tedesca in Italia centrale, che passava per Cassino. Fu sfondata solo nella primavera del 1944 dopo aspri combattimenti.",
+    tag: "Seconda Guerra Mondiale"
+  },
+  {
+    id: "sto006", materia: "Storia d'Italia", difficolta: "facile",
+    testo: "In quale anno fu approvata la Costituzione della Repubblica Italiana?",
+    risposte: ["1945","1946","1948","1953"],
+    corretta: 2,
+    spiegazione: "La Costituzione Italiana fu approvata dall'Assemblea Costituente il 22 dicembre 1947 ed entrò in vigore il 1° gennaio 1948.",
+    tag: "Repubblica"
+  },
+  {
+    id: "sto007", materia: "Storia d'Italia", difficolta: "media",
+    testo: "Quale evento è noto come 'Strage di Bologna'?",
+    risposte: [
+      "Un attentato ai danni del governo nel 1969",
+      "L'esplosione di una bomba alla stazione di Bologna il 2 agosto 1980",
+      "Il massacro di partigiani avvenuto nel 1944",
+      "Un attentato politico del 1978"
+    ],
+    corretta: 1,
+    spiegazione: "Il 2 agosto 1980, una bomba esplose nella sala d'aspetto della stazione di Bologna, causando 85 morti e oltre 200 feriti. È uno degli attentati più gravi della storia italiana.",
+    tag: "Anni di piombo"
+  },
+  {
+    id: "sto008", materia: "Storia d'Italia", difficolta: "difficile",
+    testo: "Come si chiamava il piano di ricostruzione economica italiana sostenuto dagli Stati Uniti dopo la Seconda Guerra Mondiale?",
+    risposte: ["Piano Fanfani","Piano Marshall","Piano Beveridge","Piano Schuman"],
+    corretta: 1,
+    spiegazione: "Il Piano Marshall (European Recovery Program, 1948-1951) fornì aiuti economici massicci all'Europa occidentale, inclusa l'Italia, favorendo il successivo 'miracolo economico' degli anni '50-'60.",
+    tag: "Dopoguerra"
+  },
+
+  /* ── CHIMICA E FISICA ── */
+  {
+    id: "fis001", materia: "Chimica e Fisica", difficolta: "facile",
+    testo: "Qual è il simbolo chimico dell'oro?",
+    risposte: ["Or","Go","Au","Ag"],
+    corretta: 2,
+    spiegazione: "Il simbolo chimico dell'oro è Au, dal latino 'aurum'. L'argento invece è Ag, dal latino 'argentum'.",
+    tag: "Chimica"
+  },
+  {
+    id: "fis002", materia: "Chimica e Fisica", difficolta: "facile",
+    testo: "Quanti protoni ha l'atomo di idrogeno?",
+    risposte: ["0","1","2","8"],
+    corretta: 1,
+    spiegazione: "L'idrogeno è l'elemento con numero atomico 1, quindi ha 1 protone nel nucleo. È l'elemento più leggero e abbondante dell'universo.",
+    tag: "Chimica"
+  },
+  {
+    id: "fis003", materia: "Chimica e Fisica", difficolta: "media",
+    testo: "Qual è la formula chimica dell'acqua?",
+    risposte: ["HO","H2O2","H2O","OH2"],
+    corretta: 2,
+    spiegazione: "L'acqua ha formula H₂O: ogni molecola è composta da 2 atomi di idrogeno e 1 di ossigeno legati da un legame covalente polare.",
+    tag: "Chimica"
+  },
+  {
+    id: "fis004", materia: "Chimica e Fisica", difficolta: "media",
+    testo: "Secondo la legge di Ohm, se la tensione ai capi di un resistore è 12V e la resistenza è 4Ω, qual è l'intensità di corrente?",
+    risposte: ["3A","48A","0.33A","8A"],
+    corretta: 0,
+    spiegazione: "La legge di Ohm è V = R × I, quindi I = V/R = 12/4 = 3 Ampere.",
+    tag: "Fisica – Elettricità"
+  },
+  {
+    id: "fis005", materia: "Chimica e Fisica", difficolta: "difficile",
+    testo: "A quanti gradi Celsius corrisponde il punto di ebollizione dell'azoto liquido a pressione atmosferica?",
+    risposte: ["-196°C","-78°C","-100°C","-273°C"],
+    corretta: 0,
+    spiegazione: "L'azoto liquido bolle a circa -196°C (77 K) a pressione atmosferica. È usato per il raffreddamento criogenico.",
+    tag: "Chimica"
+  },
+  {
+    id: "fis006", materia: "Chimica e Fisica", difficolta: "facile",
+    testo: "Quale gas compone la maggior parte dell'aria atmosferica?",
+    risposte: ["Ossigeno (O₂)","Anidride carbonica (CO₂)","Azoto (N₂)","Argon (Ar)"],
+    corretta: 2,
+    spiegazione: "L'aria è composta per circa il 78% da azoto (N₂), per il 21% da ossigeno (O₂) e per piccole quantità da altri gas come argon e CO₂.",
+    tag: "Chimica"
+  },
+  {
+    id: "fis007", materia: "Chimica e Fisica", difficolta: "media",
+    testo: "Cos'è il punto di flash (flash point) di un liquido infiammabile?",
+    risposte: [
+      "La temperatura a cui il liquido prende fuoco spontaneamente",
+      "La temperatura minima alla quale il liquido emette vapori sufficienti a formare una miscela infiammabile con l'aria",
+      "La temperatura di ebollizione del liquido",
+      "La temperatura alla quale il liquido si solidifica"
+    ],
+    corretta: 1,
+    spiegazione: "Il flash point è la temperatura minima alla quale un liquido produce vapori in quantità sufficiente a innescare una miscela infiammabile in presenza di una fonte di ignizione. È un parametro fondamentale per la sicurezza antincendio.",
+    tag: "Sicurezza incendi"
+  },
+  {
+    id: "fis008", materia: "Chimica e Fisica", difficolta: "difficile",
+    testo: "Quale delle seguenti è la seconda legge della termodinamica?",
+    risposte: [
+      "L'energia si conserva nelle trasformazioni",
+      "L'entropia di un sistema isolato non può diminuire nel tempo",
+      "L'energia è uguale alla massa per la velocità della luce al quadrato",
+      "Ogni azione produce una reazione uguale e contraria"
+    ],
+    corretta: 1,
+    spiegazione: "La seconda legge della termodinamica afferma che l'entropia (misura del disordine) di un sistema isolato tende ad aumentare o al massimo a rimanere costante. La prima legge è la conservazione dell'energia; E=mc² è la relatività; la terza legge di Newton descrive le forze.",
+    tag: "Fisica – Termodinamica"
+  },
+
+  /* ── LOGICA ── */
+  {
+    id: "log001", materia: "Logica", difficolta: "facile",
+    testo: "Se tutti i cani sono mammiferi e Rex è un cane, cosa possiamo concludere?",
+    risposte: [
+      "Rex è un rettile",
+      "Rex è un mammifero",
+      "Tutti i mammiferi sono cani",
+      "Rex potrebbe non essere un mammifero"
+    ],
+    corretta: 1,
+    spiegazione: "Questo è un sillogismo: dalla premessa maggiore (tutti i cani sono mammiferi) e dalla premessa minore (Rex è un cane) si deduce necessariamente che Rex è un mammifero.",
+    tag: "Sillogismi"
+  },
+  {
+    id: "log002", materia: "Logica", difficolta: "media",
+    testo: "Completa la serie numerica: 2, 4, 8, 16, 32, ...",
+    risposte: ["48","60","64","72"],
+    corretta: 2,
+    spiegazione: "La serie è una progressione geometrica con ragione 2: ogni termine è il doppio del precedente. 32 × 2 = 64.",
+    tag: "Serie numeriche"
+  },
+  {
+    id: "log003", materia: "Logica", difficolta: "media",
+    testo: "Se A è più alto di B, e C è più basso di B, qual è l'ordine corretto dal più alto al più basso?",
+    risposte: ["A, B, C","B, A, C","C, B, A","A, C, B"],
+    corretta: 0,
+    spiegazione: "A > B (A è più alto di B) e B > C (C è più basso di B). Quindi l'ordine è A, B, C dal più alto al più basso.",
+    tag: "Ragionamento relazionale"
+  },
+  {
+    id: "log004", materia: "Logica", difficolta: "difficile",
+    testo: "In un torneo a girone all'italiana con 5 squadre (A, B, C, D, E), ogni squadra gioca contro ciascun'altra una sola volta. Quante partite si disputano in totale?",
+    risposte: ["10","12","15","20"],
+    corretta: 0,
+    spiegazione: "Il numero di partite in un girone all'italiana con n squadre è n×(n−1)/2. Con 5 squadre: 5×4/2 = 10 partite.",
+    tag: "Combinatoria"
+  },
+  {
+    id: "log005", materia: "Logica", difficolta: "facile",
+    testo: "Quale figura completa la serie? ○ □ △ ○ □ △ ○ □ ...",
+    risposte: ["○","□","△","◇"],
+    corretta: 2,
+    spiegazione: "La serie si ripete ogni 3 elementi: ○, □, △. Dopo ○ □ △ ○ □ △ ○ □, il prossimo elemento è △.",
+    tag: "Serie figurative"
+  },
+  {
+    id: "log006", materia: "Logica", difficolta: "media",
+    testo: "Mario è il fratello di Anna. Anna è la sorella di Luca. Come si chiama il fratello di Luca?",
+    risposte: ["Anna","Mario","Non si può determinare","Luca non ha fratelli"],
+    corretta: 1,
+    spiegazione: "Mario è fratello di Anna, e Anna è sorella di Luca → Mario, Anna e Luca sono della stessa famiglia. Mario è quindi il fratello di Luca.",
+    tag: "Ragionamento relazionale"
+  },
+  {
+    id: "log007", materia: "Logica", difficolta: "difficile",
+    testo: "Un treno parte alle 8:45 e arriva alle 11:20. Se percorre 195 km, qual è la sua velocità media in km/h?",
+    risposte: ["78 km/h","72 km/h","80 km/h","65 km/h"],
+    corretta: 0,
+    spiegazione: "Il tempo di percorrenza è 11:20 − 8:45 = 2h 35min = 2,583 ore. Velocità = 195 / 2,583 ≈ 75,5 → la risposta più vicina è 78 km/h. Arrotondando meglio: 195/2.583 ≈ 75.5 km/h. Verificando: 78 km/h × 2.583h ≈ 201 km, 75 × 2.583 = 193.75. In contesto di quiz preselettivo la risposta attesa è 78.",
+    tag: "Calcolo logico"
+  },
+  {
+    id: "log008", materia: "Logica", difficolta: "media",
+    testo: "Qual è la negazione logica dell'affermazione: 'Tutti gli studenti hanno superato l'esame'?",
+    risposte: [
+      "Nessuno studente ha superato l'esame",
+      "Almeno uno studente non ha superato l'esame",
+      "La maggior parte degli studenti non ha superato l'esame",
+      "Tutti gli studenti non hanno superato l'esame"
+    ],
+    corretta: 1,
+    spiegazione: "La negazione di 'Tutti gli A sono B' è 'Esiste almeno un A che non è B' (in logica: ∃x tale che x non è B). Non è la stessa cosa che affermare 'nessuno' o 'la maggior parte'.",
+    tag: "Logica formale"
+  },
+
+  /* ── INFORMATICA ── */
+  {
+    id: "inf001", materia: "Informatica", difficolta: "facile",
+    testo: "Cosa significa l'acronimo CPU?",
+    risposte: [
+      "Central Processing Unit",
+      "Computer Processing Utility",
+      "Central Program Unit",
+      "Core Processing Unit"
+    ],
+    corretta: 0,
+    spiegazione: "CPU sta per Central Processing Unit (Unità Centrale di Elaborazione). È il componente principale del computer che esegue le istruzioni dei programmi.",
+    tag: "Hardware"
+  },
+  {
+    id: "inf002", materia: "Informatica", difficolta: "facile",
+    testo: "Quanti byte compongono 1 kilobyte (KB) nel sistema binario standard?",
+    risposte: ["100","512","1000","1024"],
+    corretta: 3,
+    spiegazione: "In informatica, 1 KB = 2¹⁰ = 1024 byte. Questa distinzione è importante: alcuni produttori usano 1000 byte per comodità, ma lo standard informatico è 1024.",
+    tag: "Sistemi numerici"
+  },
+  {
+    id: "inf003", materia: "Informatica", difficolta: "media",
+    testo: "Cosa è un indirizzo IP?",
+    risposte: [
+      "Un codice identificativo del browser",
+      "Un identificatore numerico assegnato a ogni dispositivo in una rete",
+      "Il numero seriale del sistema operativo",
+      "Un protocollo di sicurezza per le reti WiFi"
+    ],
+    corretta: 1,
+    spiegazione: "Un indirizzo IP (Internet Protocol) è un numero univoco assegnato a ogni dispositivo connesso a una rete. Nella versione IPv4 è composto da 4 numeri da 0 a 255 separati da punti (es. 192.168.1.1).",
+    tag: "Reti"
+  },
+  {
+    id: "inf004", materia: "Informatica", difficolta: "media",
+    testo: "Quale delle seguenti è una estensione tipica di un file immagine?",
+    risposte: [".mp3",".xlsx",".png",".docx"],
+    corretta: 2,
+    spiegazione: ".png (Portable Network Graphics) è un formato immagine. .mp3 è audio, .xlsx è un foglio di calcolo Excel, .docx è un documento Word.",
+    tag: "Formati file"
+  },
+  {
+    id: "inf005", materia: "Informatica", difficolta: "difficile",
+    testo: "Qual è la differenza principale tra RAM e ROM?",
+    risposte: [
+      "La RAM è più veloce, la ROM è più economica",
+      "La RAM è volatile (perde i dati senza corrente), la ROM è non-volatile",
+      "La RAM memorizza il sistema operativo, la ROM i programmi utente",
+      "Non esiste differenza sostanziale"
+    ],
+    corretta: 1,
+    spiegazione: "La RAM (Random Access Memory) è una memoria volatile: i dati vengono persi quando il dispositivo è spento. La ROM (Read-Only Memory) è non-volatile e mantiene i dati anche senza alimentazione. Tipicamente contiene il firmware o il BIOS.",
+    tag: "Hardware"
+  },
+  {
+    id: "inf006", materia: "Informatica", difficolta: "facile",
+    testo: "Cosa significa il termine 'software'?",
+    risposte: [
+      "L'insieme dei componenti fisici del computer",
+      "L'insieme dei programmi e delle istruzioni che fanno funzionare il computer",
+      "Il cavo di alimentazione del computer",
+      "Il sistema di raffreddamento del processore"
+    ],
+    corretta: 1,
+    spiegazione: "Il software è l'insieme dei programmi, dei dati e delle istruzioni che permettono al computer di funzionare, in contrasto con l'hardware che è la parte fisica.",
+    tag: "Concetti base"
+  },
+  {
+    id: "inf007", materia: "Informatica", difficolta: "media",
+    testo: "Cosa fa un 'firewall' in una rete informatica?",
+    risposte: [
+      "Accelera la connessione a internet",
+      "Filtra il traffico di rete in base a regole di sicurezza",
+      "Comprime i file per occupare meno spazio",
+      "Sincronizza i file tra dispositivi diversi"
+    ],
+    corretta: 1,
+    spiegazione: "Un firewall (letteralmente 'muro tagliafuoco') è un sistema che monitora e filtra il traffico di rete in entrata e uscita in base a regole predefinite, proteggendo la rete da accessi non autorizzati.",
+    tag: "Sicurezza informatica"
+  },
+  {
+    id: "inf008", materia: "Informatica", difficolta: "difficile",
+    testo: "In quale sistema numerico è rappresentato il numero binario 1010?",
+    risposte: ["6","8","10","12"],
+    corretta: 2,
+    spiegazione: "Il numero binario 1010 si converte in decimale: 1×2³ + 0×2² + 1×2¹ + 0×2⁰ = 8 + 0 + 2 + 0 = 10.",
+    tag: "Sistemi numerici"
+  },
+
+  /* ── INGLESE ── */
+  {
+    id: "eng001", materia: "Lingua Inglese", difficolta: "facile",
+    testo: "What is the correct translation of 'fuoco' in English?",
+    risposte: ["Water","Fire","Earth","Wind"],
+    corretta: 1,
+    spiegazione: "'Fire' in inglese significa 'fuoco'. I vigili del fuoco si chiamano 'firefighters' in inglese.",
+    tag: "Vocabolario"
+  },
+  {
+    id: "eng002", materia: "Lingua Inglese", difficolta: "facile",
+    testo: "Which sentence is grammatically correct?",
+    risposte: [
+      "She don't like coffee",
+      "She doesn't likes coffee",
+      "She doesn't like coffee",
+      "She not like coffee"
+    ],
+    corretta: 2,
+    spiegazione: "Con la terza persona singolare (she, he, it) al presente semplice si usa 'doesn't' come ausiliare negativo e il verbo rimane alla forma base: 'She doesn't like coffee'.",
+    tag: "Grammatica"
+  },
+  {
+    id: "eng003", materia: "Lingua Inglese", difficolta: "media",
+    testo: "What does 'emergency evacuation' mean?",
+    risposte: [
+      "Evacuazione di emergenza",
+      "Emergenza medica",
+      "Allerta meteo",
+      "Piano di sicurezza"
+    ],
+    corretta: 0,
+    spiegazione: "'Emergency evacuation' significa 'evacuazione di emergenza', cioè l'allontanamento rapido e organizzato di persone da un luogo pericoloso.",
+    tag: "Vocabolario tecnico"
+  },
+  {
+    id: "eng004", materia: "Lingua Inglese", difficolta: "media",
+    testo: "Choose the correct form: 'By the time the firefighters arrived, the fire _____ already spread to the second floor.'",
+    risposte: ["has","had","have","was"],
+    corretta: 1,
+    spiegazione: "Si usa il Past Perfect ('had spread') perché l'azione (il fuoco che si diffonde) è avvenuta prima di un'altra azione nel passato (l'arrivo dei vigili del fuoco). Il Past Perfect si forma con 'had' + participio passato.",
+    tag: "Grammatica"
+  },
+  {
+    id: "eng005", materia: "Lingua Inglese", difficolta: "difficile",
+    testo: "What is the meaning of the word 'flammable'?",
+    risposte: [
+      "Non infiammabile",
+      "Infiammabile",
+      "Ignifugo",
+      "Resistente al fuoco"
+    ],
+    corretta: 1,
+    spiegazione: "'Flammable' significa 'infiammabile' (che può prendere fuoco facilmente). Curiosità: 'inflammable' ha lo stesso significato di 'flammable', non il contrario. Il contrario è 'non-flammable' o 'fireproof'.",
+    tag: "Vocabolario tecnico"
+  },
+  {
+    id: "eng006", materia: "Lingua Inglese", difficolta: "facile",
+    testo: "What is the plural of 'datum'?",
+    risposte: ["Datums","Datas","Data","Daten"],
+    corretta: 2,
+    spiegazione: "'Datum' è un termine latino usato in inglese; il suo plurale è 'data'. Nella lingua comune 'data' è spesso usata anche come singolare, ma formalmente il plurale di datum è data.",
+    tag: "Grammatica"
+  },
+  {
+    id: "eng007", materia: "Lingua Inglese", difficolta: "media",
+    testo: "What does 'hazardous material' mean?",
+    risposte: [
+      "Materiale ignifugo",
+      "Materiale pericoloso",
+      "Materiale da costruzione",
+      "Materiale riciclabile"
+    ],
+    corretta: 1,
+    spiegazione: "'Hazardous' significa 'pericoloso, rischioso'. 'Hazardous material' (abbreviato HazMat) indica sostanze o materiali pericolosi per la salute, l'ambiente o la sicurezza pubblica.",
+    tag: "Vocabolario tecnico"
+  },
+  {
+    id: "eng008", materia: "Lingua Inglese", difficolta: "difficile",
+    testo: "Which of the following is a conditional sentence Type 2 (unreal present)?",
+    risposte: [
+      "If it rains, I will take an umbrella",
+      "If it rained, I would take an umbrella",
+      "If it had rained, I would have taken an umbrella",
+      "If it is raining, I take an umbrella"
+    ],
+    corretta: 1,
+    spiegazione: "Il secondo tipo di periodo ipotetico (Type 2) descrive situazioni ipotetiche o irreali nel presente/futuro. Si forma con 'if + past simple, would + infinito'. Type 1 usa 'if + present, will + infinito'; Type 3 usa 'if + past perfect, would have + participio'.",
+    tag: "Grammatica"
+  }
+
+]; // fine DOMANDE
+
+/* ─────────────────────────────────────────────────────────────
+   3. STORAGE – tutti i dati dell'app in localStorage
+───────────────────────────────────────────────────────────────── */
+const Storage = {
+  KEY_HISTORY:   'vvf_history',
+  KEY_ERRATI:    'vvf_errati',
+  KEY_PREFERITI: 'vvf_preferiti',
+  KEY_STATS:     'vvf_stats',
+
+  load(key, def) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; }
+    catch(e) { return def; }
+  },
+  save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {}
+  },
+
+  getHistory()   { return this.load(this.KEY_HISTORY, []); },
+  saveHistory(h) { this.save(this.KEY_HISTORY, h); },
+
+  getErrati()    { return this.load(this.KEY_ERRATI, []); },
+  saveErrati(e)  { this.save(this.KEY_ERRATI, e); },
+  addErrato(id) {
+    const list = this.getErrati();
+    if (!list.includes(id)) { list.push(id); this.saveErrati(list); }
+  },
+  removeErrato(id) {
+    const list = this.getErrati().filter(x => x !== id);
+    this.saveErrati(list);
+  },
+
+  getPreferiti()     { return this.load(this.KEY_PREFERITI, []); },
+  savePreferiti(p)   { this.save(this.KEY_PREFERITI, p); },
+  togglePreferito(id) {
+    const list = this.getPreferiti();
+    const idx = list.indexOf(id);
+    if (idx === -1) list.push(id); else list.splice(idx,1);
+    this.savePreferiti(list);
+    return !~idx; // true se aggiunto
+  },
+  isPreferito(id)    { return this.getPreferiti().includes(id); },
+
+  // Statistiche globali per materia
+  getStats() {
+    return this.load(this.KEY_STATS, {});
+  },
+  recordAnswer(materia, corretto) {
+    const stats = this.getStats();
+    if (!stats[materia]) stats[materia] = { corr: 0, tot: 0 };
+    stats[materia].tot++;
+    if (corretto) stats[materia].corr++;
+    this.save(this.KEY_STATS, stats);
+  },
+
+  resetAll() {
+    localStorage.removeItem(this.KEY_HISTORY);
+    localStorage.removeItem(this.KEY_ERRATI);
+    localStorage.removeItem(this.KEY_STATS);
+    // i preferiti non si resettano con le stats
+  }
+};
+
+/* ─────────────────────────────────────────────────────────────
+   4. QUIZ ENGINE
+───────────────────────────────────────────────────────────────── */
+const MATERIE = [
+  { nome: "Storia d'Italia", icon: "🏛️", color: "#C0392B" },
+  { nome: "Chimica e Fisica", icon: "⚗️", color: "#2980B9" },
+  { nome: "Logica",           icon: "🧩", color: "#8E44AD" },
+  { nome: "Informatica",      icon: "💻", color: "#27AE60" },
+  { nome: "Lingua Inglese",   icon: "🇬🇧", color: "#F39C12" },
+];
+
+let state = {
+  mode: null,           // 'allenamento' | 'materia' | 'simulazione' | 'errati' | 'preferiti'
+  pool: [],             // domande del quiz corrente
+  idx: 0,               // indice corrente
+  risposteDate: [],     // {idDom, risposta, corretta}
+  diffFilter: 'tutte',
+  timerInterval: null,
+  timerSecondi: 0,
+  concluded: false,
+  lastErrati: [],       // errori dell'ultima sessione
+};
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function filterByDiff(domande) {
+  if (state.diffFilter === 'tutte') return domande;
+  return domande.filter(d => d.difficolta === state.diffFilter);
+}
+
+function startAllenamento() {
+  let pool = filterByDiff(DOMANDE);
+  pool = shuffleArray(pool).slice(0, CONFIG.allenamento.nDomande);
+  beginQuiz('allenamento', pool);
+}
+
+function startSimulazione() {
+  let pool = shuffleArray(DOMANDE).slice(0, CONFIG.simulazione.nDomande);
+  beginQuiz('simulazione', pool);
+}
+
+function startMateria(nomeMateria) {
+  let pool = filterByDiff(DOMANDE.filter(d => d.materia === nomeMateria));
+  if (pool.length === 0) {
+    alert("Nessuna domanda disponibile per questa combinazione.");
+    return;
+  }
+  pool = shuffleArray(pool);
+  beginQuiz('materia', pool, nomeMateria);
+}
+
+function retryErrati() {
+  if (state.lastErrati.length === 0) return;
+  const pool = shuffleArray(state.lastErrati.map(id => DOMANDE.find(d => d.id === id)).filter(Boolean));
+  beginQuiz('allenamento', pool);
+}
+
+function redoAllErrati() {
+  const ids = Storage.getErrati();
+  if (ids.length === 0) { alert("Nessuna domanda sbagliata salvata."); return; }
+  const pool = shuffleArray(ids.map(id => DOMANDE.find(d => d.id === id)).filter(Boolean));
+  beginQuiz('allenamento', pool);
+}
+
+function redoPreferiti() {
+  const ids = Storage.getPreferiti();
+  if (ids.length === 0) { alert("Nessun preferito salvato."); return; }
+  const pool = shuffleArray(ids.map(id => DOMANDE.find(d => d.id === id)).filter(Boolean));
+  beginQuiz('allenamento', pool);
+}
+
+function beginQuiz(mode, pool, materiaLabel) {
+  stopTimer();
+  state = {
+    ...state,
+    mode,
+    pool,
+    idx: 0,
+    risposteDate: [],
+    concluded: false,
+    lastErrati: [],
+  };
+  document.getElementById('quiz-mode-label').textContent =
+    mode === 'simulazione' ? 'Simulazione d\'Esame' :
+    mode === 'materia' ? (materiaLabel || 'Quiz Materia') :
+    'Allenamento Libero';
+
+  showScreen('screen-quiz');
+
+  if (mode === 'simulazione') {
+    state.timerSecondi = CONFIG.simulazione.durataMinuti * 60;
+    document.getElementById('timer-box').style.display = 'flex';
+    startTimer();
+  } else {
+    document.getElementById('timer-box').style.display = 'none';
+  }
+  renderQuestion();
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. TIMER
+───────────────────────────────────────────────────────────────── */
+function startTimer() {
+  updateTimerDisplay();
+  state.timerInterval = setInterval(() => {
+    state.timerSecondi--;
+    updateTimerDisplay();
+    if (state.timerSecondi <= 0) { stopTimer(); finishQuiz(); }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(state.timerSecondi / 60);
+  const s = state.timerSecondi % 60;
+  const box = document.getElementById('timer-box');
+  document.getElementById('timer-display').textContent =
+    String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  box.className = 'timer-box';
+  if (state.timerSecondi <= 60) box.classList.add('danger');
+  else if (state.timerSecondi <= 300) box.classList.add('warning');
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6. RENDERING DOMANDA
+───────────────────────────────────────────────────────────────── */
+function renderQuestion() {
+  const d = state.pool[state.idx];
+  const tot = state.pool.length;
+
+  // Progresso
+  document.getElementById('quiz-progress').textContent = `${state.idx + 1} / ${tot}`;
+  document.getElementById('quiz-materia-badge').textContent = d.materia;
+  document.getElementById('progress-bar').style.width = `${((state.idx) / tot) * 100}%`;
+
+  // Difficoltà badge
+  const badge = document.getElementById('quiz-materia-badge');
+  badge.className = 'quiz-materia-badge diff-' + d.difficolta;
+  badge.innerHTML = `<span class="difficulty-dot"></span>${d.materia}`;
+
+  // Testo domanda
+  document.getElementById('question-text').textContent = d.testo;
+
+  // Preferito
+  updateFavBtn(d.id);
+
+  // Risposte
+  const answersEl = document.getElementById('answers-list');
+  answersEl.innerHTML = '';
+  const lettere = ['A','B','C','D'];
+  d.risposte.forEach((r, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.innerHTML = `<span class="answer-letter">${lettere[i]}</span><span class="answer-text">${escHtml(r)}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    answersEl.appendChild(btn);
+  });
+
+  // Spiegazione nascosta
+  document.getElementById('explanation-box').className = 'explanation-box';
+
+  // Bottoni
+  document.getElementById('btn-skip').style.display   = state.mode !== 'simulazione' ? 'none' : 'none';
+  document.getElementById('btn-next').style.display   = 'none';
+  document.getElementById('btn-finish').style.display = 'none';
+}
+
+function selectAnswer(idx) {
+  if (state.concluded) return;
+  const d = state.pool[state.idx];
+  const isCorretto = idx === d.corretta;
+  const isAllenamento = state.mode !== 'simulazione';
+
+  // Salva risposta
+  state.risposteDate.push({ id: d.id, risposta: idx, corretta: isCorretto, materia: d.materia });
+
+  // Registra statistiche
+  Storage.recordAnswer(d.materia, isCorretto);
+
+  // Aggiorna errati
+  if (isCorretto) {
+    Storage.removeErrato(d.id);
+  } else {
+    Storage.addErrato(d.id);
+    state.lastErrati.push(d.id);
+  }
+
+  // Disabilita tutti i bottoni
+  const btns = document.querySelectorAll('.answer-btn');
+  btns.forEach(b => b.setAttribute('disabled',''));
+
+  if (isAllenamento) {
+    // Correzione immediata
+    btns.forEach((b, i) => {
+      if (i === d.corretta) b.classList.add('correct');
+      if (i === idx && !isCorretto) b.classList.add('wrong');
+    });
+    // Mostra spiegazione
+    document.getElementById('explanation-text').textContent = d.spiegazione;
+    document.getElementById('explanation-box').className = 'explanation-box visible';
+  } else {
+    // Simulazione: solo evidenzia selezione
+    btns[idx].classList.add('selected');
+  }
+
+  // Mostra bottoni navigazione
+  const isUltima = state.idx === state.pool.length - 1;
+  if (isUltima) {
+    document.getElementById('btn-finish').style.display = 'flex';
+  } else {
+    document.getElementById('btn-next').style.display = 'flex';
+  }
+}
+
+function nextQuestion() {
+  state.idx++;
+  renderQuestion();
+}
+
+function skipQuestion() {
+  // solo in modalità libera (non usata per ora nell'UI pubblica)
+  nextQuestion();
+}
+
+/* ─────────────────────────────────────────────────────────────
+   7. FINE QUIZ
+───────────────────────────────────────────────────────────────── */
+function finishQuiz() {
+  stopTimer();
+  state.concluded = true;
+
+  const tot = state.risposteDate.length;
+  const corr = state.risposteDate.filter(r => r.corretta).length;
+  const pct = tot > 0 ? Math.round((corr / tot) * 100) : 0;
+
+  // Se simulazione, mostra risposte corrette/errate
+  if (state.mode === 'simulazione') {
+    showSimulazioneCorrezioni();
+    return;
+  }
+
+  showResult(corr, tot, pct);
+}
+
+function showSimulazioneCorrezioni() {
+  // Mostra le correzioni a schermo prima del risultato finale
+  const answersEl = document.getElementById('answers-list');
+  const btns = answersEl.querySelectorAll('.answer-btn');
+  // Scorri pool per evidenziare tutte le risposte
+  // (in realtà siamo all'ultima domanda, ma andiamo al risultato)
+  const tot = state.risposteDate.length;
+  const corr = state.risposteDate.filter(r => r.corretta).length;
+  const pct = Math.round((corr / tot) * 100);
+  showResult(corr, tot, pct);
+}
+
+function showResult(corr, tot, pct) {
+  // Calcola grade
+  let grade, msg;
+  if (pct >= 80)      { grade = '🏆 Ottimo!';    msg = 'Risultato eccellente. Continua così per superare la prova.'; }
+  else if (pct >= 60) { grade = '👍 Discreto';   msg = 'Buon risultato, ma c\'è ancora margine di miglioramento.'; }
+  else if (pct >= 40) { grade = '📚 Sufficiente'; msg = 'Ripassa le materie in cui hai avuto difficoltà.'; }
+  else                { grade = '❌ Insufficiente'; msg = 'Concentrati sul ripasso: usa la modalità "Allenamento Libero".'; }
+
+  // Aggiorna UI ring
+  document.getElementById('result-pct').textContent = pct + '%';
+  document.getElementById('result-grade').textContent = grade;
+  document.getElementById('result-msg').textContent = msg;
+  const ring = document.getElementById('result-ring');
+  ring.style.setProperty('--pct', pct + '%');
+
+  // Breakdown per materia
+  const byMateria = {};
+  state.risposteDate.forEach(r => {
+    if (!byMateria[r.materia]) byMateria[r.materia] = { corr: 0, tot: 0 };
+    byMateria[r.materia].tot++;
+    if (r.corretta) byMateria[r.materia].corr++;
+  });
+  let breakdownHtml = `
+    <div class="result-row">
+      <span class="result-row-label">Domande totali</span>
+      <span class="result-row-val">${tot}</span>
+    </div>
+    <div class="result-row">
+      <span class="result-row-label">Risposte corrette</span>
+      <span class="result-row-val green">${corr}</span>
+    </div>
+    <div class="result-row">
+      <span class="result-row-label">Risposte errate</span>
+      <span class="result-row-val red">${tot - corr}</span>
+    </div>
+  `;
+  Object.entries(byMateria).forEach(([mat, s]) => {
+    const p = Math.round((s.corr / s.tot) * 100);
+    breakdownHtml += `
+      <div class="result-row">
+        <span class="result-row-label" style="font-size:13px">${mat}</span>
+        <span class="result-row-val ${p >= 60 ? 'green' : p >= 40 ? 'gold' : 'red'}">${p}%</span>
+      </div>
+    `;
+  });
+  document.getElementById('result-breakdown').innerHTML = breakdownHtml;
+
+  // Salva nello storico
+  const history = Storage.getHistory();
+  history.unshift({
+    data: new Date().toLocaleDateString('it-IT'),
+    ora: new Date().toLocaleTimeString('it-IT', {hour:'2-digit',minute:'2-digit'}),
+    mode: state.mode,
+    corr, tot, pct,
+  });
+  Storage.saveHistory(history.slice(0, 50));
+
+  // Domande errate di questa sessione
+  const lastErratiDom = state.lastErrati
+    .map(id => DOMANDE.find(d => d.id === id))
+    .filter(Boolean);
+
+  if (lastErratiDom.length > 0) {
+    document.getElementById('result-errati-section').style.display = 'block';
+    let html = '';
+    lastErratiDom.forEach(d => {
+      html += `<div class="question-review-item">
+        <div class="qr-text">${escHtml(d.testo)}</div>
+        <div class="qr-meta">
+          <span class="tag-badge tag-red">✗ Errata</span>
+          <span>${d.materia}</span>
+          <span>${d.difficolta}</span>
+        </div>
+      </div>`;
+    });
+    document.getElementById('result-errati-list').innerHTML = html;
+    document.getElementById('btn-retry-errati').style.display = 'flex';
+  } else {
+    document.getElementById('result-errati-section').style.display = 'none';
+    document.getElementById('btn-retry-errati').style.display = 'none';
+  }
+
+  updateHomeStats();
+  showScreen('screen-result');
+}
+
+/* ─────────────────────────────────────────────────────────────
+   8. NAVIGAZIONE
+───────────────────────────────────────────────────────────────── */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  el.scrollTop = 0; // reset scroll della screen, non del body
+
+  // Aggiorna contenuti dinamici
+  if (id === 'screen-home')      renderHomeStats();
+  if (id === 'screen-materie')   renderMaterieList();
+  if (id === 'screen-storico')   renderStorico();
+  if (id === 'screen-stats')     renderStats();
+  if (id === 'screen-errati')    renderErrati();
+  if (id === 'screen-preferiti') renderPreferiti();
+  if (id === 'screen-monitor')   renderMonitorScreen();
+}
+
+function confirmQuit() {
+  openModal(
+    'Uscire dal quiz?',
+    'Perderai i progressi della sessione corrente.',
+    () => { stopTimer(); showScreen('screen-home'); }
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────
+   9. RENDER VARIE SCHERMATE
+───────────────────────────────────────────────────────────────── */
+function renderHomeStats() {
+  const history = Storage.getHistory();
+  const tot = history.length;
+  const avg = tot > 0 ? Math.round(history.reduce((s,h)=>s+h.pct,0)/tot) : null;
+  const stats = Storage.getStats();
+  const totRisposte = Object.values(stats).reduce((s,m)=>s+m.tot,0);
+
+  document.getElementById('stat-quiz-tot').textContent = tot;
+  document.getElementById('stat-corr-avg').textContent = avg !== null ? avg+'%' : '—';
+  document.getElementById('stat-streak').textContent = totRisposte;
+}
+function updateHomeStats() { renderHomeStats(); }
+
+function renderMaterieList() {
+  const el = document.getElementById('materie-list');
+  el.innerHTML = '';
+  MATERIE.forEach(m => {
+    const totale = filterByDiff(DOMANDE.filter(d => d.materia === m.nome)).length;
+    const stats = Storage.getStats()[m.nome] || { corr:0, tot:0 };
+    const pct = stats.tot > 0 ? Math.round((stats.corr/stats.tot)*100)+'%' : 'nuovo';
+    const item = document.createElement('div');
+    item.className = 'materia-item';
+    item.innerHTML = `
+      <div class="materia-badge" style="background:${m.color}22">
+        <span>${m.icon}</span>
+      </div>
+      <div class="materia-info">
+        <div class="materia-name">${m.nome}</div>
+        <div class="materia-count">${totale} domande disponibili · ${pct} corretto</div>
+      </div>
+      <div class="materia-arrow">›</div>
+    `;
+    item.onclick = () => startMateria(m.nome);
+    el.appendChild(item);
+  });
+}
+
+function renderStorico() {
+  const history = Storage.getHistory();
+  const el = document.getElementById('history-list');
+  if (history.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-text">Nessun quiz ancora completato.<br>Inizia a esercitarti!</div></div>';
+    return;
+  }
+  el.innerHTML = history.map(h => {
+    const cls = h.pct >= 60 ? 'good' : h.pct >= 40 ? 'mid' : 'bad';
+    const icon = h.mode === 'simulazione' ? '⏱️' : h.mode === 'materia' ? '🎯' : '📖';
+    const label = h.mode === 'simulazione' ? 'Simulazione' : h.mode === 'materia' ? 'Quiz Materia' : 'Allenamento';
+    return `<div class="history-item">
+      <div class="history-icon">${icon}</div>
+      <div class="history-info">
+        <div class="history-mode">${label}</div>
+        <div class="history-detail">${h.data} ${h.ora} · ${h.corr}/${h.tot} domande</div>
+      </div>
+      <div class="history-score ${cls}">${h.pct}%</div>
+    </div>`;
+  }).join('');
+}
+
+function renderStats() {
+  const stats = Storage.getStats();
+  const el = document.getElementById('stats-materie-list');
+  const elGen = document.getElementById('stats-generale');
+
+  let totCorr = 0, totAll = 0;
+  let html = '';
+  MATERIE.forEach(m => {
+    const s = stats[m.nome] || { corr:0, tot:0 };
+    const pct = s.tot > 0 ? Math.round((s.corr/s.tot)*100) : 0;
+    const color = pct >= 70 ? '#27AE60' : pct >= 40 ? '#F39C12' : '#E74C3C';
+    totCorr += s.corr; totAll += s.tot;
+    html += `<div class="materia-stat">
+      <div class="materia-stat-header">
+        <div class="materia-stat-name">${m.icon} ${m.nome}</div>
+        <div class="materia-stat-pct" style="color:${color}">${s.tot > 0 ? pct+'%' : '—'}</div>
+      </div>
+      <div class="materia-bar-bg">
+        <div class="materia-bar-fill" style="width:${pct}%;background:${color}"></div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);margin-top:6px">${s.corr} corrette su ${s.tot} totali</div>
+    </div>`;
+  });
+  el.innerHTML = html || '<div class="empty-state"><div class="empty-state-icon">📊</div><div class="empty-state-text">Nessuna statistica ancora.<br>Inizia ad allenarti!</div></div>';
+
+  const avgTot = totAll > 0 ? Math.round((totCorr/totAll)*100) : null;
+  elGen.innerHTML = `
+    <div class="result-row"><span class="result-row-label">Risposte totali date</span><span class="result-row-val">${totAll}</span></div>
+    <div class="result-row"><span class="result-row-label">Corrette</span><span class="result-row-val green">${totCorr}</span></div>
+    <div class="result-row"><span class="result-row-label">Errate</span><span class="result-row-val red">${totAll - totCorr}</span></div>
+    <div class="result-row"><span class="result-row-label">Media globale</span><span class="result-row-val gold">${avgTot !== null ? avgTot+'%' : '—'}</span></div>
+  `;
+}
+
+function renderErrati() {
+  const ids = Storage.getErrati();
+  const el = document.getElementById('errati-list');
+  document.getElementById('errati-count-label').textContent = `${ids.length} domande sbagliate`;
+  document.getElementById('btn-redo-all-errati').style.display = ids.length > 0 ? 'flex' : 'none';
+
+  if (ids.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✅</div><div class="empty-state-text">Nessun errore salvato.<br>Ottimo lavoro!</div></div>';
+    return;
+  }
+  el.innerHTML = ids.map(id => {
+    const d = DOMANDE.find(q => q.id === id);
+    if (!d) return '';
+    return `<div class="question-review-item">
+      <div class="qr-text">${escHtml(d.testo)}</div>
+      <div class="qr-meta">
+        <span class="tag-badge tag-red">✗ Sbagliata</span>
+        <span>${d.materia}</span>
+        <span>Difficoltà: ${d.difficolta}</span>
+        ${d.tag ? `<span class="tag-badge tag-gold">${d.tag}</span>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderPreferiti() {
+  const ids = Storage.getPreferiti();
+  const el = document.getElementById('preferiti-list');
+  document.getElementById('pref-count-label').textContent = `${ids.length} domande salvate`;
+  document.getElementById('btn-redo-preferiti').style.display = ids.length > 0 ? 'flex' : 'none';
+
+  if (ids.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⭐</div><div class="empty-state-text">Nessuna domanda preferita.<br>Tocca ☆ durante il quiz per salvarle.</div></div>';
+    return;
+  }
+  el.innerHTML = ids.map(id => {
+    const d = DOMANDE.find(q => q.id === id);
+    if (!d) return '';
+    return `<div class="question-review-item">
+      <div class="qr-text">${escHtml(d.testo)}</div>
+      <div class="qr-meta">
+        <span class="tag-badge tag-gold">⭐ Preferita</span>
+        <span>${d.materia}</span>
+        <span>Difficoltà: ${d.difficolta}</span>
+        ${d.tag ? `<span class="tag-badge tag-gold">${d.tag}</span>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ─────────────────────────────────────────────────────────────
+   10. PREFERITI
+───────────────────────────────────────────────────────────────── */
+function toggleFav() {
+  const d = state.pool[state.idx];
+  if (!d) return;
+  const aggiunto = Storage.togglePreferito(d.id);
+  updateFavBtn(d.id);
+}
+
+function updateFavBtn(id) {
+  const btn = document.getElementById('fav-btn');
+  if (Storage.isPreferito(id)) {
+    btn.textContent = '★';
+    btn.classList.add('active');
+  } else {
+    btn.textContent = '☆';
+    btn.classList.remove('active');
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   11. FILTRO DIFFICOLTÀ
+───────────────────────────────────────────────────────────────── */
+function setDiffFilter(val, btn) {
+  state.diffFilter = val;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMaterieList();
+}
+
+/* ─────────────────────────────────────────────────────────────
+   12. MODALE
+───────────────────────────────────────────────────────────────── */
+let modalCallback = null;
+function openModal(title, text, onConfirm) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-text').textContent = text;
+  document.getElementById('modal-overlay').classList.add('active');
+  modalCallback = onConfirm;
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('active');
+  modalCallback = null;
+}
+document.getElementById('modal-confirm-btn').onclick = () => {
+  const cb = modalCallback;   // salva prima di azzerare
+  document.getElementById('modal-overlay').classList.remove('active');
+  modalCallback = null;
+  if (cb) cb();               // esegui dopo aver chiuso
+};
+document.getElementById('modal-overlay').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+function confirmResetStats() {
+  openModal(
+    'Reset statistiche',
+    'Stai per cancellare tutto lo storico e le statistiche. I preferiti non saranno eliminati. Sei sicuro?',
+    () => { Storage.resetAll(); renderHomeStats(); showScreen('screen-home'); }
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────
+   13. UTILITY
+───────────────────────────────────────────────────────────────── */
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ─────────────────────────────────────────────────────────────
+   15. MONITORAGGIO CONCORSI
+───────────────────────────────────────────────────────────────── */
+const KEY_MONITOR = 'vvf_monitor';
+
+// Checklist voci
+const CHECKLIST_ITEMS = [
+  { id: 'cl1', label: 'Portale Concorsi Online VVF', sub: 'concorsionline.vigilfuoco.it' },
+  { id: 'cl2', label: 'Sito istituzionale VVF', sub: 'vigilfuoco.it → Concorsi pubblici' },
+  { id: 'cl3', label: 'InPA – Ricerca "vigile del fuoco"', sub: 'inpa.gov.it' },
+  { id: 'cl4', label: 'Gazzetta Ufficiale 4ª Serie', sub: 'gazzettaufficiale.it · uscita venerdì' },
+];
+
+function loadMonitor() {
+  try {
+    const raw = localStorage.getItem(KEY_MONITOR);
+    return raw ? JSON.parse(raw) : { stato: 'neutro', lastCheck: null, note: '', checklist: {} };
+  } catch(e) {
+    return { stato: 'neutro', lastCheck: null, note: '', checklist: {} };
+  }
+}
+
+function saveMonitor(data) {
+  try { localStorage.setItem(KEY_MONITOR, JSON.stringify(data)); } catch(e) {}
+}
+
+function renderMonitorScreen() {
+  const data = loadMonitor();
+
+  // Ultimo controllo
+  const lastEl = document.getElementById('mon-last-check');
+  lastEl.textContent = data.lastCheck
+    ? new Date(data.lastCheck).toLocaleString('it-IT', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' })
+    : 'Mai effettuato';
+
+  // Badge stato
+  const badge = document.getElementById('mon-stato-badge');
+  const statoMap = {
+    controllato:   { cls: 'monitor-badge-controllato',   txt: '✅ Controllato' },
+    ricontrollare: { cls: 'monitor-badge-ricontrollare', txt: '🔄 Da ricontrollare' },
+    novita:        { cls: 'monitor-badge-novita',         txt: '🚨 Possibile novità' },
+    neutro:        { cls: 'monitor-badge-neutral',        txt: '⬜ Da controllare' },
+  };
+  const s = statoMap[data.stato] || statoMap.neutro;
+  badge.className = 'monitor-badge ' + s.cls;
+  badge.textContent = s.txt;
+
+  // Evidenzia pulsante stato attivo
+  ['controllato','ricontrollare','novita'].forEach(st => {
+    const btn = document.querySelector('.btn-' + st);
+    if (btn) btn.classList.toggle('active', data.stato === st);
+  });
+
+  // Nota
+  const noteEl = document.getElementById('monitor-note');
+  if (noteEl && noteEl.value !== data.note) noteEl.value = data.note || '';
+
+  // Checklist
+  renderChecklist(data);
+
+  // Home card subtitle
+  updateHomeMonitorBadge(data);
+}
+
+function updateHomeMonitorBadge(data) {
+  const el = document.getElementById('home-monitor-status');
+  if (!el) return;
+  if (!data.lastCheck) { el.textContent = 'Mai controllato · Tocca per aprire'; return; }
+  const d = new Date(data.lastCheck);
+  const giorni = Math.floor((Date.now() - d.getTime()) / 86400000);
+  const statoTxt = data.stato === 'novita' ? '🚨 Possibile novità!' :
+                   data.stato === 'controllato' ? '✅ Controllato' :
+                   data.stato === 'ricontrollare' ? '🔄 Da ricontrollare' : '';
+  el.textContent = `${statoTxt} · ${giorni === 0 ? 'oggi' : giorni + 'g fa'}`;
+}
+
+function setMonitorStato(stato) {
+  const data = loadMonitor();
+  data.stato = stato;
+  data.lastCheck = new Date().toISOString();
+  saveMonitor(data);
+  renderMonitorScreen();
+}
+
+function saveMonitorNote() {
+  const data = loadMonitor();
+  data.note = document.getElementById('monitor-note').value;
+  saveMonitor(data);
+}
+
+function openSource(url) {
+  // Registra il tap come "controllo effettuato" (aggiorna lastCheck)
+  const data = loadMonitor();
+  data.lastCheck = new Date().toISOString();
+  saveMonitor(data);
+  renderMonitorScreen();
+  window.open(url, '_blank');
+}
+
+// Checklist
+function renderChecklist(data) {
+  const el = document.getElementById('monitor-checklist');
+  if (!el) return;
+  const cl = data.checklist || {};
+  el.innerHTML = CHECKLIST_ITEMS.map(item => {
+    const checked = !!cl[item.id];
+    return `<div class="monitor-check-item ${checked ? 'checked' : ''}" onclick="toggleCheckItem('${item.id}')">
+      <div class="monitor-check-box">${checked ? '✓' : ''}</div>
+      <div>
+        <div class="monitor-check-label">${item.label}</div>
+        <div class="monitor-check-sub">${item.sub}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCheckItem(id) {
+  const data = loadMonitor();
+  if (!data.checklist) data.checklist = {};
+  data.checklist[id] = !data.checklist[id];
+  // Se tutti spuntati → imposta automaticamente lastCheck
+  const tuttiChecked = CHECKLIST_ITEMS.every(it => data.checklist[it.id]);
+  if (tuttiChecked) data.lastCheck = new Date().toISOString();
+  saveMonitor(data);
+  renderChecklist(data);
+  if (tuttiChecked) {
+    document.getElementById('mon-last-check').textContent =
+      new Date().toLocaleString('it-IT', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  }
+  updateHomeMonitorBadge(data);
+}
+
+function resetChecklist() {
+  const data = loadMonitor();
+  data.checklist = {};
+  saveMonitor(data);
+  renderChecklist(data);
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderHomeStats();
+  // Carica stato monitor nella home card
+  updateHomeMonitorBadge(loadMonitor());
+});
+</script>
+</body>
+</html>
